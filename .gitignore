@@ -1,0 +1,13 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.vscode/
+.idea/
+dist/
+build/
+bin/
+obj/
+*.tmp
+*.bak
