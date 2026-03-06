@@ -15,15 +15,13 @@ jobs:
     - name: Get latest code
       uses: actions/checkout@v4
       
-    - name: Sync files via FTP
-      uses: SamKirkland/FTP-Deploy-Action@v4.3.4
+    - name: Sync files via SFTP
+      uses: wlixcc/SFTP-Deploy-Action@v1.2.4
       with:
         server: ${{ secrets.FTP_SERVER }}
         username: ${{ secrets.FTP_USERNAME }}
         password: ${{ secrets.FTP_PASSWORD }}
-        server-dir: ./ # Cambia esto si tu carpeta pública en IONOS es diferente (ej. /htdocs/ o /public_html/)
-        exclude: |
-          **/.git*
-          **/.git*/**
-          **/node_modules/**
-          server.js
+        port: 22
+        local_path: './*'
+        remote_path: './' # Cambia esto si es necesario
+        sftpArgs: '-o ConnectTimeout=15'
